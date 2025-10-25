@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Brand Colors - Yellow from Toutfix logo */
+    --brand-yellow: 45 93% 58%;
+    --brand-yellow-light: 45 93% 88%;
+    --brand-yellow-dark: 45 93% 38%;
+    
+    /* Base Colors */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+    
+    /* Primary - Using brand yellow */
+    --primary: 45 93% 58%;
+    --primary-foreground: 220 13% 18%;
+    --primary-hover: 45 93% 48%;
+    
+    /* Secondary - Neutral grays */
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 95%;
+    
+    /* Muted - Light backgrounds */
+    --muted: 0 0% 96%;
+    --muted-foreground: 220 13% 46%;
+    
+    /* Accent - Construction orange */
+    --accent: 43 100% 45%;
+    --accent-foreground: 220 13% 18%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 45 93% 58%;
+    --radius: 0.5rem;
+    
+    /* Toutfix construction theme colors */
+    --construction-yellow: 45 93% 58%;
+    --construction-orange: 43 100% 45%;
+    --construction-grey: 0 0% 20%;
+    --construction-stone: 30 8% 60%;
+    
+    /* Marketplace specific colors */
+    --marketplace-brand: 45 93% 58%;
+    --marketplace-brand-light: 45 93% 95%;
+    --marketplace-success: 142 76% 36%;
+    --marketplace-warning: 43 96% 56%;
+    --marketplace-price: 45 93% 58%;
+    --marketplace-sale: 142 76% 36%;
+    
+    /* Section Backgrounds */
+    --section-alternate: 0 0% 98%;
+    --section-highlight: 45 93% 96%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 45 93% 58%;
+    --sidebar-primary-foreground: 220 13% 18%;
+    --sidebar-accent: 45 93% 95%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 45 93% 58%;
+    
+    /* Transitions */
+    --transition-base: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 220 13% 9%;
+    --foreground: 0 0% 95%;
+    --card: 220 13% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 220 13% 12%;
+    --popover-foreground: 0 0% 95%;
+    
+    --primary: 45 93% 68%;
+    --primary-foreground: 220 13% 9%;
+    --primary-hover: 45 93% 78%;
+    
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 43 100% 45%;
+    --accent-foreground: 0 0% 95%;
+    
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 95%;
+    
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 45 93% 68%;
+    
+    /* Dark mode Toutfix colors */
+    --marketplace-brand: 45 93% 68%;
+    --marketplace-brand-light: 220 13% 18%;
+    --marketplace-success: 142 76% 46%;
+    --marketplace-warning: 43 96% 56%;
+    --marketplace-price: 45 93% 68%;
+    --marketplace-sale: 142 76% 46%;
+    
+    --section-alternate: 220 13% 12%;
+    --section-highlight: 220 13% 10%;
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 45 93% 68%;
+    --sidebar-primary-foreground: 220 13% 9%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 45 93% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  
+  /* Prevent text overflow globally */
+  h1, h2, h3, h4, h5, h6 {
+    @apply break-words;
+  }
+  
+  /* Ensure images are responsive and don't overflow */
+  img {
+    @apply max-w-full h-auto;
+  }
+}
+
+@layer utilities {
+  /* Section backgrounds */
+  .section-alternate {
+    @apply bg-[hsl(var(--section-alternate))];
+  }
+  
+  .section-highlight {
+    @apply bg-[hsl(var(--section-highlight))];
+  }
+  
+  /* Smooth transitions */
+  .transition-base {
+    transition: all var(--transition-base);
+  }
+  
+  .transition-smooth {
+    transition: all var(--transition-smooth);
+  }
+  
+  /* Interactive elements */
+  .interactive {
+    @apply transition-base hover:scale-[1.02] active:scale-[0.98];
+  }
+  
+  /* CTA styles */
+  .cta-primary {
+    @apply bg-primary text-primary-foreground hover:bg-[hsl(var(--primary-hover))] transition-base shadow-md hover:shadow-lg;
+  }
+  
+  /* Mobile touch optimization */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
